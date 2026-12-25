@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Dom AI | Discord voice privacy</title>
+<style>
+:root{color-scheme:light dark;--paper:#f6f8fb;--ink:#182130;--muted:#505f73;--accent:#125766;--soft:#e0f1f1;--line:#d6dfe8}
+@media(prefers-color-scheme:dark){:root{--paper:#11171e;--ink:#edf2fa;--muted:#b5c2d4;--accent:#91e3da;--soft:#173537;--line:#334353}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 system-ui,sans-serif}
+main{max-width:760px;padding:clamp(24px,6vw,56px) 22px 64px;margin:auto}
+header,footer{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;color:var(--muted);font-size:.88rem}
+header strong{color:var(--accent);font-size:1.1rem}
+h1,h2{line-height:1.17;letter-spacing:-.035em;text-wrap:balance}
+h1{font-size:clamp(2rem,6vw,3.25rem);margin:36px 0 14px}
+h2{font-size:1.3rem;margin:30px 0 8px}
+p{margin:8px 0 16px}
+aside{background:var(--soft);padding:18px 22px;border-radius:16px;margin:24px 0}
+aside p:last-child{margin-bottom:0}
+code{font:600 .94em ui-monospace,monospace;color:var(--accent);white-space:nowrap}
+footer{margin-top:30px;padding-top:18px;border-top:1px solid var(--line)}
+@media print{body{font-size:11pt;background:white;color:black}h2{break-after:avoid}aside{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header><strong>Dom AI</strong><span>Private Discord test &middot; December 24, 2026</span></header>
+<h1>Voice privacy in Discord</h1>
+<p>Dom AI is a bot that speaks in a synthetic version of a consenting person's voice. The operator runs it on a local computer for one designated voice channel. Everyone there can hear its greeting and replies. The bot can make mistakes or repeat something you say.</p>
+<aside>
+<strong>Voice transcription starts off for everyone.</strong>
+<p>Use <code>/dom listen</code> and confirm privately to participate for one visit. Dismiss the prompt to decline. Joining the channel or summoning the bot does not give consent.</p>
+<p>Use <code>/dom stop</code> or <code>/dom delete</code> to opt out and clear your conversation. Both also work outside voice while the bot is online in the server.</p>
+</aside>
+<h2>What happens before you opt in?</h2>
+<p>Discord sends the bot server, channel and member information, including IDs, bot flags, voice state changes and command interactions. Dom uses these to count people, join or leave, respond to commands and track each person's choices. It can join automatically at the configured count or when a member uses <code>/dom join</code>.</p>
+<p>Discord can route voice packets and speaking activity to a connected bot. Dom uses activity to avoid talking over people. The app only subscribes to, decodes and transcribes the audio of accounts that have opted in. It does not read text chat history. Use <code>/dom status</code> to check your own participation.</p>
+<h2>What happens when you agree?</h2>
+<p>Dom can process short stretches of speech from your microphone, up to 14 seconds at a time, including unrelated speech. Local speech recognition converts audio to text before checking for Dom's name or a taught phrase. The bot may then use your recent conversation to generate a spoken answer.</p>
+<p>Consent follows your Discord account. The bot cannot distinguish another person picked up by your microphone. Use headphones and mute if anyone nearby has not agreed. Avoid sharing sensitive information.</p>
+<h2>What stays on the computer?</h2>
+<p>The app processes audio and text in memory. It keeps up to 10 recent conversation messages per participating speaker between replies. It does not save Discord voice recordings or transcripts to files, add them to desktop chats, train models on them or use them to learn a voice. The operator's dashboard shows connection status and participation counts.</p>
+<p>Stopping, deleting, leaving voice or the bot leaving ends your participation and cancels pending replies. A local task already underway may finish before its data clears. Disconnecting ends the session. The app saves the join threshold and public policy address for setup. It does not save the bot token or channel ID.</p>
+<h2>Who else receives information?</h2>
+<p>Discord handles commands, voice transport and spoken output. Dom runs speech recognition, reply generation and voice synthesis locally without sending your speech to an outside AI service. The operator does not sell this data or use it for advertising. Discord, the website hosting this policy and other participants may handle information separately. Deleting bot context cannot undo what others heard or erase their copies.</p>
+<h2>Questions, corrections and reports</h2>
+<p>Message the server owner privately about privacy, access, correction, deletion or misuse. <code>/dom report</code> identifies the owner while the bot is online. It does not send a report. If the bot is offline, contact the owner through the server. Include the approximate time and issue. Leave out recordings, credentials and sensitive details.</p>
+<p>The owner reviews reports with the operator and takes appropriate action. Private reports are separate Discord conversations. The bot does not receive them. To correct temporary context yourself, use <code>/dom delete</code>, opt in again and restate your correction.</p>
+<footer>Find this policy in the server with <code>/dom privacy</code></footer>
+</main>
+</body>
+</html>
